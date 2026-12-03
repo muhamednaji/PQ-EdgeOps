@@ -1,0 +1,8 @@
+numpy
+pillow
+onnx
+onnxruntime
+mlflow
+fastapi
+uvicorn
+python-multipart

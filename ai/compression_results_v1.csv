@@ -1,4 +1,0 @@
-model,size_mb,test_acc,latency_ms_median
-ResNet18 (float32),42.64,0.9963,47.86
-MobileNetV2 (float32),8.49,1.0,9.19
-MobileNetV2 (int8),2.49,0.9481,7.33

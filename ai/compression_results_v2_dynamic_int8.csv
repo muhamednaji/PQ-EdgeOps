@@ -1,0 +1,4 @@
+model_version,format,precision,val_accuracy_pct,size_mb,median_latency_ms,mean_latency_ms
+mobilenet_v2_v2,pth,fp32,100.00,8.75,,
+mobilenet_v2_v2,onnx,fp32,100.00,8.49,8.45,9.01
+mobilenet_v2_v2,onnx,int8,99.63,2.30,143.24,178.35
