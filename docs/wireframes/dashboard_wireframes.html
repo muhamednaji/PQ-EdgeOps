@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PQ-EdgeOps Dashboard Wireframes (Round-1)</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #0f172a; color: #f8fafc; font-family: "Segoe UI", Arial, sans-serif; }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    p.sub { margin: 0 0 20px; color: #94a3b8; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: #38bdf8; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .metric { flex: 1; min-width: 100px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; }
+    .metric .label { font-size: 11px; color: #94a3b8; }
+    .metric .val { font-size: 15px; font-weight: 700; margin-top: 4px; }
+    .ok { color: #4ade80; }
+    .banner { background: #14532d; border: 1px solid #22c55e; color: #dcfce7; padding: 10px 12px; border-radius: 6px; font-size: 13px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12px; background: #0f172a; border-radius: 6px; overflow: hidden; }
+    .table th, .table td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
+    .table th { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <h1>PQ-EdgeOps Dashboard Wireframes (Round-1)</h1>
+  <p class="sub">4 Tabs: Overview | Model &amp; Signature | Security Events | Performance — Sidebar: Simulate Tamper Attack</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Overview</h2>
+      <div class="row">
+        <div class="metric"><div class="label">Device ID</div><div class="val">edge-node-01</div></div>
+        <div class="metric"><div class="label">Online</div><div class="val ok">Yes</div></div>
+        <div class="metric"><div class="label">Temperature</div><div class="val">52.4 °C</div></div>
+        <div class="metric"><div class="label">Throttled</div><div class="val">No</div></div>
+      </div>
+      <div class="banner">All post-quantum integrity checks passing.</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Model &amp; Signature</h2>
+      <div class="row">
+        <div class="metric"><div class="label">Model Version</div><div class="val">v1.4.2-pq</div></div>
+        <div class="metric"><div class="label">Signature Valid</div><div class="val ok">Valid (ML-DSA)</div></div>
+        <div class="metric"><div class="label">Updated At</div><div class="val">2026-12-04T16:30Z</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Security Events</h2>
+      <p class="sub" style="margin-bottom:8px;">Filter by Severity: <strong>all / info / warning / critical</strong></p>
+      <table class="table">
+        <thead><tr><th>Time</th><th>Type</th><th>Severity</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>16:30:01Z</td><td>HANDSHAKE_OK</td><td>info</td><td>ML-KEM-768 session established</td></tr>
+          <tr><td>16:30:02Z</td><td>MODEL_VERIFIED</td><td>info</td><td>ML-DSA-65 signature verified</td></tr>
+          <tr><td>16:35:12Z</td><td>DOWNGRADE_BLOCKED</td><td>warning</td><td>Rejected classical TLS 1.2</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. Performance</h2>
+      <div class="row">
+        <div class="metric"><div class="label">Inference Latency</div><div class="val">18.7 ms</div></div>
+        <div class="metric"><div class="label">PQ Handshake Latency</div><div class="val">4.2 ms</div></div>
+      </div>
+      <div class="metric"><div class="label">Latency Chart</div><div class="val" style="font-weight:400;color:#cbd5e1;">Line chart comparing Inference (ms) vs Handshake (ms)</div></div>
+    </section>
+  </div>
+</body>
+</html>
