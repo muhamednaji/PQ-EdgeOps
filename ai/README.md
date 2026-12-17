@@ -38,3 +38,13 @@ excluding sensitive layers) is planned for later in the project.
     cd ai
     set MODEL_PATH=models/neu_mobilenetv2_int8.onnx   (PowerShell: $env:MODEL_PATH="models/neu_mobilenetv2_int8.onnx")
     python -m uvicorn service.app:app --port 8000
+
+## Docker
+    docker build -t pq-edgeops-ai ai
+    docker run --rm -p 8000:8000 pq-edgeops-ai
+Then open http://localhost:8000/health and http://localhost:8000/docs.
+The image contains only the INT8 model and classes.json (the float32 model is excluded).
+
+## Tests
+    pip install pytest numpy pillow onnxruntime fastapi httpx python-multipart
+    pytest -q tests
