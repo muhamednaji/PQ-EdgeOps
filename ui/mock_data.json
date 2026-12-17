@@ -1,0 +1,49 @@
+{
+  "device": {
+    "id": "edge-node-01",
+    "online": true,
+    "temp_c": 52.4,
+    "throttled": false
+  },
+  "model": {
+    "version": "v1.4.2-pq",
+    "signature_valid": true,
+    "updated_at": "2026-12-04T16:30:00Z"
+  },
+  "metrics": {
+    "inference_ms": 18.7,
+    "handshake_ms": 4.2
+  },
+  "events": [
+    {
+      "time": "2026-12-04T16:30:01Z",
+      "type": "HANDSHAKE_OK",
+      "detail": "ML-KEM-768 session established with gateway",
+      "severity": "info"
+    },
+    {
+      "time": "2026-12-04T16:30:02Z",
+      "type": "MODEL_VERIFIED",
+      "detail": "ML-DSA-65 signature verified for v1.4.2-pq",
+      "severity": "info"
+    },
+    {
+      "time": "2026-12-04T16:35:12Z",
+      "type": "DOWNGRADE_BLOCKED",
+      "detail": "Rejected classical TLS 1.2 fallback attempt",
+      "severity": "warning"
+    },
+    {
+      "time": "2026-12-04T16:40:45Z",
+      "type": "THERMAL_THROTTLE",
+      "detail": "SoC temperature briefly reached 78.2 C; recovered",
+      "severity": "warning"
+    },
+    {
+      "time": "2026-12-04T16:45:00Z",
+      "type": "HANDSHAKE_OK",
+      "detail": "Session key rotated via ML-KEM-768",
+      "severity": "info"
+    }
+  ]
+}
