@@ -1,0 +1,13 @@
+operation,median_ms
+ML-KEM-768 keygen,0.025
+ML-KEM-768 encaps,0.026
+ML-KEM-768 decaps,0.028
+ML-DSA-65 keygen,0.057
+ML-DSA-65 sign,0.117
+ML-DSA-65 verify,0.055
+
+item,bytes
+KEM public key,1184
+DSA public key,1952
+KEM ciphertext,1088
+DSA signature,3309
