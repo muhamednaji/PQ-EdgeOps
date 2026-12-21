@@ -23,6 +23,15 @@ def test_signature_rejects_modified_message():
     s = sign(sec, b"model-v1")
     assert verify(pub, b"model-v2", s) is False
 
+def test_sizes_match_the_standards():
+    # FIPS 203 (ML-KEM-768) and FIPS 204 (ML-DSA-65) fixed sizes, in bytes
+    kpub, _ = kem_keygen()
+    ct, _ = kem_encaps(kpub)
+    spub, ssec = sig_keygen()
+    assert (len(kpub), len(ct)) == (1184, 1088)
+    assert (len(spub), len(sign(ssec, b"x"))) == (1952, 3309)
+
+
 def test_signature_rejects_wrong_key():
     pub1, sec1 = sig_keygen()
     pub2, _ = sig_keygen()

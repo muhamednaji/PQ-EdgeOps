@@ -19,6 +19,22 @@ jobs:
       - name: Install tools
         run: pip install flake8 pytest numpy pillow onnxruntime fastapi httpx python-multipart
 
+      # Security tests need liboqs (C library). liboqs-python builds it on the first `import oqs`
+      # (a few minutes), so we cache the build to make the next runs fast.
+      - name: Build tools for liboqs
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libssl-dev
+
+      - name: Cache liboqs build
+        uses: actions/cache@v4
+        with:
+          path: ~/_oqs
+          key: liboqs-${{ runner.os }}-v1
+
+      - name: Install liboqs-python and build liboqs
+        run: |
+          pip install liboqs-python
+          python -c "import oqs; print('ML-KEM-768' in oqs.get_enabled_kem_mechanisms(), 'ML-DSA-65' in oqs.get_enabled_sig_mechanisms())"
+
       - name: Lint (critical errors only)
         run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
