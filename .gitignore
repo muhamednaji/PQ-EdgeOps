@@ -226,3 +226,8 @@ __marimo__/
 *.pem
 *.key
 infra/.env
+
+# network lab artifacts
+openssl_info_*.txt
+*.pcap
+*.pcapng
