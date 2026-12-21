@@ -6,7 +6,7 @@ Measures the TLS 1.3 handshake time. This is the baseline we will compare agains
 
 - tls_server.py: simple TLS 1.3 server (127.0.0.1:4433)
 - tls_bench.py: client that measures handshake time (1 warm-up + 100 runs)
-- cert.pem: self-signed test certificate (lab only, valid 30 days)
+- cert.pem: self-signed test certificate (lab only, valid 30 days: this one expires on 2026-12-28, then regenerate it with the command below and copy the new cert.pem to every client)
 - tls_baseline.csv: raw handshake times in ms
 - .gitignore: keeps key.pem out of git
 
