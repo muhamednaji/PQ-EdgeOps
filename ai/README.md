@@ -48,3 +48,13 @@ The image contains only the INT8 model and classes.json (the float32 model is ex
 ## Tests
     pip install pytest numpy pillow onnxruntime fastapi httpx python-multipart
     pytest -q tests
+
+## Poisoning & Accuracy Notes
+- Test accuracy of **99.26%** on NEU-CLS refers to the **best epoch** checkpoint, not the final epoch.
+- Label-flipping (poisoning) experiments use seed=42 with i/poisoning/poison_experiment.py and are tracked in i/poisoning_results.csv:
+
+| Poison Rate | Seed | Model | Split | Accuracy (%) | Status |
+| :--- | :---: | :--- | :---: | :---: | :--- |
+| 0% | 42 | MobileNetV2 | test | - | Baseline reference from PR #9 |
+| 5% | 42 | MobileNetV2 | test | - | Pending Colab run (update after execution) |
+| 10% | 42 | MobileNetV2 | test | - | Reference from PR #9 |

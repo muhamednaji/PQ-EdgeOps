@@ -1,0 +1,4 @@
+﻿poison_rate,seed,model,split,accuracy_pct,notes
+0%,42,MobileNetV2,test,,baseline reference from PR #9
+5%,42,MobileNetV2,test,,PENDING - run 5% label-flipping experiment
+10%,42,MobileNetV2,test,,reference from PR #9
