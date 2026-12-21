@@ -16,7 +16,7 @@ Use OpenSSL 3.5 with the hybrid group X25519MLKEM768 in TLS 1.3. It is already a
 
 ## Fallback
 
-If the Pi has OpenSSL older than 3.5 and cannot be upgraded: build an application-level channel using core_pqc (ML-KEM-768, from the Security team) and encrypt the data with AES-GCM.
+If the Pi has OpenSSL older than 3.5 and cannot be upgraded: build an application-level channel using pqc_core (ML-KEM-768, from the Security team) and encrypt the data with AES-GCM.
 
 ## Why hybrid
 
