@@ -49,3 +49,15 @@ The first handshake is slower (one earlier run measured 14.188 ms), so it is dis
 
 - Loopback numbers are not the final comparison. The real baseline needs two machines or the Raspberry Pi (still to do).
 - OpenSSL on the lab laptop: 3.5.5, ML-KEM-512/768/1024 and X25519MLKEM768 are listed. The decision for the Pi is pending.
+
+## Hybrid vs classical TLS 1.3 (localhost, OpenSSL 3.5.5)
+
+| Config | ClientHello (bytes) | key_share (bytes) | handshake median | p95 |
+|---|---|---|---|---|
+| X25519 | 292 | 32 | 11.62 ms | 14.89 ms |
+| X25519MLKEM768 | 1468 | 1216 | 11.75 ms | 13.78 ms |
+
+Method: `network/bench_openssl_cli.py`, 20 warm-up + 300 runs per config, wall time of a full
+`openssl s_client` process (includes process start-up, ~10 ms). Evidence: `network/evidence/*.pcap`.
+Limits: localhost only (no network latency); the median difference (~0.13 ms) is within noise;
+not comparable in absolute terms to the earlier Python `ssl` baseline. Two-device and Pi runs still pending.
