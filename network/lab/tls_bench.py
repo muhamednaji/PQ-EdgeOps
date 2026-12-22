@@ -1,10 +1,10 @@
-import csv, socket, ssl, statistics, sys, time
+import csv, os, socket, ssl, statistics, sys, time
 HOST, PORT, N = "127.0.0.1", 4433, 100
 host = sys.argv[1] if len(sys.argv) > 1 else HOST
 ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 ctx.minimum_version = ssl.TLSVersion.TLSv1_3
-ctx.load_verify_locations("cert.pem")
-ctx.check_hostname = False  # lab only
+if os.environ.get("ECDH_CURVE"): ctx.set_ecdh_curve(os.environ["ECDH_CURVE"])
+ctx.load_verify_locations(os.environ.get("CA_FILE", "ca.crt"))
 
 def one_handshake():
     t0 = time.perf_counter()

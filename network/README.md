@@ -61,3 +61,19 @@ Method: `network/bench_openssl_cli.py`, 20 warm-up + 300 runs per config, wall t
 `openssl s_client` process (includes process start-up, ~10 ms). Evidence: `network/evidence/*.pcap`.
 Limits: localhost only (no network latency); the median difference (~0.13 ms) is within noise;
 not comparable in absolute terms to the earlier Python `ssl` baseline. Two-device and Pi runs still pending.
+
+## Python tls_bench: classical vs hybrid (localhost, OpenSSL 3.5.5)
+
+Python on OpenSSL 3.5.x offers X25519MLKEM768 by default (ClientHello 1544 B, server replies with a
+1120 B key share). Classical is pinned with `ECDH_CURVE=X25519` (ClientHello 310 B, 32 B key share).
+Run with `CA_FILE=/path/to/ca.crt` (certificate must carry a SAN; hostname check is enforced).
+
+| Config | handshake median (9 paired runs) | range |
+|---|---|---|
+| X25519 | 2.38 ms | 2.28 - 2.50 |
+| X25519MLKEM768 | 2.81 ms | 2.71 - 2.95 |
+
+Hybrid was slower in all 9 pairs (about +0.43 ms, 0.34 - 0.55). Limits: localhost only, one machine,
+100 handshakes per run, sequential clients; the extra network cost (ClientHello above the 1500 B MTU)
+is not measured yet. The earlier 1.977 ms baseline is not comparable (different machine, hostname
+check disabled, unknown key-exchange group).
