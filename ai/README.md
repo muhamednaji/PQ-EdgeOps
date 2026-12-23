@@ -38,6 +38,7 @@ of 270 images (ai/poisoning_results.csv).
 | Poisoned labels | Flipped train images | Test accuracy, last epoch | Test accuracy, best epoch (by clean validation) |
 |---|---|---|---|
 | 0% | 0 | 99.63% | 99.26% |
+| 5% | 63 | 99.26% | 99.63% |
 | 10% | 126 | 99.63% | 99.63% |
 | 20% | 252 | 99.26% | 100.00% |
 | 30% | 378 | 99.26% | 99.26% |
@@ -52,8 +53,8 @@ How to read it:
 - These are separate re-trainings made only for the experiment. They are not the models in
   ai/models/, and their weights are not in the repo.
 
-Still to do: the November plan asks for 0% / 5% / 10%. The 5% row has NOT been run yet.
-Run it in Colab (GPU) with the real experiment script, which uses the same settings as the original
+The November plan asked for 0% / 5% / 10%: all three rows exist now (5% was added by Youssef). To repeat or extend the experiment,
+run it in Colab (GPU) with the real experiment script, which uses the same settings as the original
 training (MobileNetV2 from ImageNet, 200x200, 10 epochs, AdamW lr 5e-4, cosine schedule, split 70/15/15, seed 42):
 
     # upload the NEU-CLS jpg files to a folder called neu_cls, then:
