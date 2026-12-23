@@ -9,6 +9,7 @@ It sends one connection per mode (classic = X25519 only, default = OpenSSL defau
 local relay that copies the bytes and records the first handshake messages.
 """
 import argparse
+import os
 import socket
 import ssl
 import struct
@@ -113,8 +114,7 @@ def measure(host, port, mode):
     relay = Relay(host, port)
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     ctx.minimum_version = ssl.TLSVersion.TLSv1_3
-    ctx.load_verify_locations("cert.pem")
-    ctx.check_hostname = False
+    ctx.load_verify_locations(os.environ.get("CA_FILE", "cert.pem"))   # host name check stays ON
     if mode == "classic":
         ctx.set_ecdh_curve("X25519")
     with socket.create_connection(("127.0.0.1", relay.port)) as sock:

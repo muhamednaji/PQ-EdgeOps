@@ -231,3 +231,4 @@ infra/.env
 openssl_info_*.txt
 *.pcap
 *.pcapng
+!network/evidence/*.pcap
