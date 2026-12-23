@@ -1,35 +1,19 @@
-import copy
-import json
-from pathlib import Path
-
+import pandas as pd
 import streamlit as st
 
-DATA_PATH = Path(__file__).resolve().parent / "mock_data.json"
-
-
-def load_data() -> dict:
-    with DATA_PATH.open("r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def apply_tamper_simulation(data: dict) -> dict:
-    tampered = copy.deepcopy(data)
-    tampered["model"]["signature_valid"] = False
-    tampered["events"].insert(
-        0,
-        {
-            "time": "2026-12-04T16:50:00Z",
-            "type": "TAMPER_DETECTED",
-            "detail": "Simulated ML-DSA signature mismatch on model weights",
-            "severity": "critical",
-        },
-    )
-    return tampered
+from dashboard_logic import (
+    SEVERITIES,
+    apply_tamper_simulation,
+    filter_events,
+    load_data,
+    prediction_of,
+)
 
 
 def main() -> None:
     st.set_page_config(page_title="PQ-EdgeOps Dashboard", layout="wide")
     st.title("PQ-EdgeOps — Post-Quantum Edge Telemetry")
+    st.caption("Sample data from ui/mock_data.json (same format as docs/api-contract.md). Not live yet.")
 
     st.sidebar.header("Simulation Controls")
     simulate_tamper = st.sidebar.toggle("Simulate Tamper Attack", value=False)
@@ -42,6 +26,7 @@ def main() -> None:
     model = data["model"]
     metrics = data["metrics"]
     events = data["events"]
+    prediction = prediction_of(data)
 
     tab_overview, tab_model, tab_events, tab_perf = st.tabs(
         ["Overview", "Model & Signature", "Security Events", "Performance"]
@@ -60,6 +45,12 @@ def main() -> None:
         else:
             st.success("All post-quantum integrity checks passing.")
 
+        if prediction:
+            st.subheader("Last Prediction")
+            p1, p2 = st.columns(2)
+            p1.metric("Defect", prediction["defect"])
+            p2.metric("Confidence", f"{prediction['confidence'] * 100:.1f} %")
+
     with tab_model:
         st.subheader("Model & Post-Quantum Signature")
         m1, m2, m3 = st.columns(3)
@@ -69,16 +60,10 @@ def main() -> None:
 
     with tab_events:
         st.subheader("Security Events")
-        severities = ["all", "info", "warning", "critical"]
-        selected_severity = st.selectbox("Filter by Severity", severities, index=0)
-
-        filtered = (
-            events
-            if selected_severity == "all"
-            else [e for e in events if e["severity"] == selected_severity]
-        )
+        selected = st.selectbox("Filter by Severity", ["all"] + SEVERITIES, index=0)
+        filtered = filter_events(events, selected)
         if filtered:
-            st.dataframe(filtered, use_container_width=True)
+            st.dataframe(pd.DataFrame(filtered), hide_index=True)
         else:
             st.info("No events match the selected severity.")
 
@@ -88,11 +73,14 @@ def main() -> None:
         p1.metric("Inference Latency", f"{metrics['inference_ms']} ms")
         p2.metric("PQ Handshake Latency", f"{metrics['handshake_ms']} ms")
 
-        chart_data = {
-            "Inference (ms)": [metrics["inference_ms"], metrics["inference_ms"] * 1.05, metrics["inference_ms"] * 0.96, metrics["inference_ms"]],
-            "Handshake (ms)": [metrics["handshake_ms"], metrics["handshake_ms"] * 1.1, metrics["handshake_ms"] * 0.92, metrics["handshake_ms"]],
-        }
-        st.line_chart(chart_data)
+        # Only the real values from the data. No invented history.
+        st.bar_chart(
+            pd.DataFrame(
+                {"ms": [metrics["inference_ms"], metrics["handshake_ms"]]},
+                index=["Inference", "PQ handshake"],
+            )
+        )
+        st.caption("Latest values only. A time series needs history from the device, which the contract does not carry yet.")
 
 
 if __name__ == "__main__":
