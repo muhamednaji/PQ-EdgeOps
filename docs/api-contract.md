@@ -21,6 +21,10 @@ This document defines the exact JSON telemetry and status payload exchanged betw
     "inference_ms": 18.7,
     "handshake_ms": 4.2
   },
+  "prediction": {
+    "defect": "scratches",
+    "confidence": 0.93
+  },
   "events": [
     {
       "time": "2026-12-04T16:30:01Z",
@@ -46,6 +50,9 @@ This document defines the exact JSON telemetry and status payload exchanged betw
 - `metrics` (object): Runtime performance measurements.
   - `inference_ms` (number): Latest inference latency in milliseconds.
   - `handshake_ms` (number): Latest post-quantum TLS/KEM handshake latency in milliseconds.
+- `prediction` (object, OPTIONAL): Last result of the inference service (`POST /predict` in `ai/service/app.py`).
+  - `defect` (string): One of the 6 NEU-CLS classes (`crazing`, `inclusion`, `patches`, `pitted_surface`, `rolled-in_scale`, `scratches`).
+  - `confidence` (number, 0 to 1): Softmax probability of the predicted class.
 - `events` (array of objects): Chronological list of security and operational events.
   - `time` (string, ISO-8601 UTC): Event timestamp.
   - `type` (string): Standard event type identifier.
@@ -65,6 +72,7 @@ This document defines the exact JSON telemetry and status payload exchanged betw
 | `model` | `updated_at` | Model Updater | OTA model deployment |
 | `metrics` | `inference_ms` | Inference Runtime | Per-inference / rolling window |
 | `metrics` | `handshake_ms` | PQ Transport (ML-KEM) | Session establishment |
+| `prediction` | `defect`, `confidence` | Inference Runtime (AI service) | Per-inference (optional field) |
 | `events` | `time`, `type`, `detail`, `severity` | Security & Ops Logger | Any security or lifecycle event |
 
 ## Standard Event Types

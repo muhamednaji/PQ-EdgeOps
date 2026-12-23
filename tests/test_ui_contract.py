@@ -10,8 +10,9 @@ DASHBOARD_PATH = ROOT / "ui" / "dashboard.py"
 def test_mock_data_matches_contract():
     data = json.loads(MOCK_DATA_PATH.read_text(encoding="utf-8"))
 
-    # Top-level keys
-    assert set(data.keys()) == {"device", "model", "metrics", "events"}
+    # Top-level keys ("prediction" is optional)
+    required = {"device", "model", "metrics", "events"}
+    assert required <= set(data.keys()) <= required | {"prediction"}
 
     # device
     device = data["device"]
@@ -30,6 +31,14 @@ def test_mock_data_matches_contract():
     metrics = data["metrics"]
     assert isinstance(metrics["inference_ms"], (int, float))
     assert isinstance(metrics["handshake_ms"], (int, float))
+
+    # prediction (optional)
+    if "prediction" in data:
+        prediction = data["prediction"]
+        assert set(prediction.keys()) == {"defect", "confidence"}
+        assert prediction["defect"] in {
+            "crazing", "inclusion", "patches", "pitted_surface", "rolled-in_scale", "scratches"}
+        assert 0.0 <= prediction["confidence"] <= 1.0
 
     # events
     events = data["events"]
