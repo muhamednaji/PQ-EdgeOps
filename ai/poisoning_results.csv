@@ -1,5 +1,6 @@
 poisoned_labels_pct,flipped_train_images,test_acc_last_epoch_pct,test_acc_best_epoch_pct
 0,0,99.63,99.26
+5,63,99.26,99.63
 10,126,99.63,99.63
 20,252,99.26,100.00
 30,378,99.26,99.26
